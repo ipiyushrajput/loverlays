@@ -1,6 +1,6 @@
 # Loverlays — Instream Overlay
 
-A Transmit.Live-style system that burns **in-stream overlays** (L-band, top band, bottom band,
+A system that burns **in-stream overlays** (L-band, top band, bottom band,
 PIP) into a **live HLS stream** *without transcoding the whole stream*. Only the segments inside
 an operator-selected overlay window get transcoded; every other segment is served straight from
 the origin via its absolute URL. The server mirrors the master + child manifests and splices
@@ -8,8 +8,7 @@ the overlaid segments in between `#EXT-X-DISCONTINUITY` markers, preserving
 `#EXT-X-PROGRAM-DATE-TIME`, durations and sequence numbers so playback stays smooth as the
 overlay "pops in and out".
 
-See [`docs/research/transmit-live.md`](docs/research/transmit-live.md) for the research this is
-modeled on and [`docs/architecture.md`](docs/architecture.md) for how it works.
+See [`docs/architecture.md`](docs/architecture.md) for how it works.
 
 ## Documentation
 
@@ -27,7 +26,7 @@ frontend/   React + Vite + hls.js operator console, on the Loverlays
             design system (Tailwind theme + shared UI kit); nginx locations template
 deploy/     prereqs-ubuntu.sh, install.sh, systemd unit, nginx site, backup.sh, setup-windows.ps1
 tools/      gen_origin.py — local multi-variant LIVE HLS origin simulator
-docs/       deployment, research, architecture
+docs/       deployment, architecture
 .githooks/  pre-commit (secret scan) — enable with git config core.hooksPath .githooks
 ```
 

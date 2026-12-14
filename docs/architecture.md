@@ -1,6 +1,6 @@
 # Architecture
 
-## The core idea (how Transmit works, and how we replicate it)
+## The core idea
 
 A live HLS stream is a **master manifest** listing variant (resolution)
 renditions, each pointing at a **child manifest** that lists `.ts` segments with
@@ -22,9 +22,9 @@ To put an overlay on part of the stream **without re-encoding everything**, we:
    because it's a fresh encode with its own decoder timeline. PDT and durations
    are preserved so the splice is seamless.
 
-This is exactly the structure in the real Transmit manifest: origin segments via
-CloudFront absolute URLs, then `#EXT-X-DISCONTINUITY` + overlaid segments served
-from Transmit's own host, then `#EXT-X-DISCONTINUITY` + origin resumes.
+The resulting manifest: origin segments via their absolute CDN URLs, then
+`#EXT-X-DISCONTINUITY` + overlaid segments served from our own host, then
+`#EXT-X-DISCONTINUITY` + origin resumes.
 
 ## Components
 
@@ -53,7 +53,7 @@ transcode. No re-probing of media needed.
 
 **Master** (`GET /hls/{cid}/master.m3u8`): re-emit the variant `STREAM-INF`
 lines verbatim, but point each at our child endpoint, carrying
-`?h=&w=&codecs=&sessionStart=&tlSessionVer=` (mirrors Transmit's query params).
+`?h=&w=&codecs=&sessionStart=&tlSessionVer=`.
 
 **Child** (`GET /manifest/{cid}/{sess}/{v}.m3u8`): on every request,
 1. fetch + parse the origin child manifest,
@@ -131,7 +131,7 @@ lines verbatim, but point each at our child endpoint, carrying
 ## Roadmap (beyond the current build)
 
 - SQLite persistence (swap `store.py`).
-- Automatic "MomentAI"-style detection to trigger overlays from content signals.
-- Interactive overlays (Transmit "Live Promotions": rollover / click-through).
+- Automatic detection to trigger overlays from content signals.
+- Interactive overlays (rollover / click-through).
 - Per-variant transcode prioritization + adaptive shedding under load.
 - SSAI/ad-decisioning + a demand-marketplace layer.
